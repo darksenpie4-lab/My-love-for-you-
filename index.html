@@ -1,1 +1,396 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Surprise ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff0f4;color:#64152f;text-align:center}
+.page{display:none;min-height:100vh;padding:28px 16px;align-items:center;justify-content:center;flex-direction:column}
+.page.active{display:flex}
+h1{color:#c21845}
+button,.btn{border:0;border-radius:25px;padding:13px 22px;background:#d91e50;color:white;font-size:16px;margin:8px;cursor:pointer}
+input,textarea,select{padding:12px;border:1px solid #e6a2b5;border-radius:12px;margin:7px;width:min(90%,380px);font-size:16px}
+textarea{min-height:90px}
+.heart{font-size: min(65vw,280px);color:#e60035;cursor:pointer;line-height:1.2;filter:drop-shadow(0 8px 15px #e99)}
+.photo{width:min(85vw,360px);max-height:420px;object-fit:cover;border-radius:18px;margin:12px;box-shadow:0 5px 20px #d98}
+.media-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.media-grid img,.media-grid video{width:min(42vw,220px);max-height:260px;object-fit:cover;border-radius:15px}
+.card{background:white;padding:22px;border-radius:22px;width:min(94%,520px);box-shadow:0 5px 22px #e9b4c2;margin:12px auto}
+.option{display:block;background:#ffe1e9;padding:13px;border-radius:14px;margin:9px;cursor:pointer}
+.option input{width:auto}
+.small{font-size:13px;color:#98566a}
+#adminOpen{position:fixed;right:10px;bottom:10px;font-size:12px;background:#733047;z-index:10}
+</style>
+</head>
+<body>
+
+<button id="adminOpen" onclick="adminLogin()">Admin</button>
+
+<section id="lock" class="page active">
+  <h1>For Someone Special ❤️</h1>
+  <div class="card">
+    <h2>Enter the secret password</h2>
+    <input id="visitorPass" type="password" placeholder="Password">
+    <button onclick="unlock()">Unlock ❤️</button>
+    <p id="lockError"></p>
+  </div>
+</section>
+
+<section id="heart" class="page">
+  <h1>Tap the heart three times!</h1>
+  <div class="heart" onclick="tapHeart()">❤️</div>
+  <img id="heartPhoto" class="photo" hidden>
+  <p id="heartCount">0 / 3</p>
+</section>
+
+<section id="love" class="page">
+  <h1>100 little reminders ❤️</h1>
+  <div id="floatingLove" class="card"></div>
+  <p>🌸 💗 🌷 💞 🌸</p>
+  <button onclick="go('invite')">Continue</button>
+</section>
+
+<section id="invite" class="page">
+  <div class="card">
+    <h1 id="inviteTitle">A Little Invitation 💌</h1>
+    <p id="inviteText">I have a special surprise for you. Are you ready?</p>
+    <button onclick="go('flowers')">Yes, show me! 🌷</button>
+  </div>
+</section>
+
+<section id="flowers" class="page">
+  <h1>A Bouquet For You 🌸</h1>
+  <img id="flowerPhoto" class="photo" hidden>
+  <div style="font-size:65px">💐🌷🌹</div>
+  <p>A little flower surprise, just for you.</p>
+  <button onclick="go('memories')">Next ❤️</button>
+</section>
+
+<section id="memories" class="page">
+  <h1>Our Memories 📸</h1>
+  <div id="memoryGallery" class="media-grid"></div>
+  <button onclick="go('letter')">Read my letter 💌</button>
+</section>
+
+<section id="letter" class="page">
+  <div class="card">
+    <h1>A Letter For You 💗</h1>
+    <p id="letterText">Some people make ordinary moments special. Thank you for being one of those people. You have a special place in my memories.</p>
+    <button onclick="startQuiz()">Let's play! 🎀</button>
+  </div>
+</section>
+
+<section id="quiz" class="page">
+  <div class="card">
+    <p id="questionNumber"></p>
+    <h2 id="questionText"></h2>
+    <div id="answerOptions"></div>
+    <button onclick="nextQuestion()">Next question ➜</button>
+    <p id="quizError"></p>
+  </div>
+</section>
+
+<section id="final" class="page">
+  <h1>One Last Surprise ❤️</h1>
+  <img id="finalPhoto" class="photo" hidden>
+  <video id="finalVideo" class="photo" controls hidden></video>
+  <p>A memory worth keeping forever.</p>
+  <button onclick="go('end')">Finish ❤️</button>
+</section>
+
+<section id="end" class="page">
+  <h1>Thank You ❤️</h1>
+  <p>Created with love by <b>SANJAN</b></p>
+  <button onclick="sharePage()">Share this surprise</button>
+</section>
+
+<section id="admin" class="page">
+  <div class="card">
+    <h1>Admin Panel ⚙️</h1>
+    <p class="small">Only the admin can customise this surprise.</p>
+    <button onclick="saveAll()">Save all changes</button>
+    <button onclick="go('lock')">Close Admin</button>
+  </div>
+
+  <div class="card">
+    <h2>Invitation</h2>
+    <input id="editInviteTitle" placeholder="Invitation title">
+    <textarea id="editInviteText" placeholder="Invitation message"></textarea>
+    <h2>Love Letter</h2>
+    <textarea id="editLetter" placeholder="Write your letter"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>Customise MCQ Questions</h2>
+    <div id="questionEditor"></div>
+    <button onclick="addQuestion()">+ Add question</button>
+  </div>
+
+  <div class="card">
+    <h2>Upload photos and videos</h2>
+    <p>Choose the section where each photo should appear.</p>
+
+    <label>Heart photo</label><br>
+    <input type="file" accept="image/*" onchange="uploadOne(event,'heartPhoto')">
+
+    <label>Flower surprise photo</label><br>
+    <input type="file" accept="image/*" onchange="uploadOne(event,'flowerPhoto')">
+
+    <label>Final photo</label><br>
+    <input type="file" accept="image/*" onchange="uploadOne(event,'finalPhoto')">
+
+    <hr>
+    <h3>Memories gallery</h3>
+    <input type="file" accept="image/*,video/*" multiple onchange="uploadMemories(event)">
+    <p class="small">Select multiple photos and videos for the memories page.</p>
+
+    <h3>Final video</h3>
+    <input type="file" accept="video/*" onchange="uploadOne(event,'finalVideo')">
+    <p class="small">Media is saved in this browser when possible. Large videos may need to be selected again after closing the page.</p>
+  </div>
+
+  <div class="card">
+    <h2>Preview</h2>
+    <button onclick="go('invite')">Preview invitation</button>
+    <button onclick="go('memories')">Preview memories</button>
+    <button onclick="go('quiz')">Preview MCQs</button>
+    <button onclick="go('final')">Preview final page</button>
+  </div>
+</section>
+
+<script>
+const VISITOR_PASSWORD = "i love you";
+const ADMIN_PASSWORD = "2008";
+
+const defaultQuestions = [
+ {q:"What makes a day special?",o:["A smile","A surprise","A memory","All of these"],a:3},
+ {q:"Which colour do you like most?",o:["Red","Pink","Black","Blue"],a:0},
+ {q:"What would you choose?",o:["Flowers","Chocolates","A letter","A surprise"],a:2},
+ {q:"Which memory is your favourite?",o:["Funny moments","Happy moments","Little talks","All of them"],a:3},
+ {q:"What should we do next?",o:["Make memories","Take pictures","Go somewhere","Keep smiling"],a:0}
+];
+
+let questions = JSON.parse(localStorage.getItem("myQuestions") || "null") || defaultQuestions;
+let currentQuestion = 0;
+let selectedAnswer = null;
+let heartTaps = 0;
+let memoryItems = [];
+let mediaUrls = [];
+
+function go(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+function unlock(){
+ if(document.getElementById("visitorPass").value.trim().toLowerCase()===VISITOR_PASSWORD){
+   go("heart");
+ }else{
+   document.getElementById("lockError").textContent="Wrong password. Try again.";
+ }
+}
+
+function tapHeart(){
+ heartTaps++;
+ document.getElementById("heartCount").textContent=heartTaps+" / 3";
+ if(heartTaps>=3) go("love");
+}
+
+function adminLogin(){
+ const pin=prompt("Enter Admin PIN");
+ if(pin===ADMIN_PASSWORD){
+   loadAdmin();
+   go("admin");
+ }else if(pin!==null){
+   alert("Incorrect PIN");
+ }
+}
+
+function showLoveMessages(){
+ const area=document.getElementById("floatingLove");
+ area.innerHTML="";
+ for(let i=0;i<100;i++){
+   const item=document.createElement("span");
+   item.textContent="I LOVE YOU ❤️ ";
+   item.style.display="inline-block";
+   item.style.margin="5px";
+   item.style.color=i%2?"#d91e50":"#a52a55";
+   area.appendChild(item);
+ }
+}
+showLoveMessages();
+
+function startQuiz(){
+ currentQuestion=0;
+ selectedAnswer=null;
+ renderQuestion();
+ go("quiz");
+}
+
+function renderQuestion(){
+ const q=questions[currentQuestion];
+ if(!q){go("final");return;}
+ document.getElementById("questionNumber").textContent=
+   "Question "+(currentQuestion+1)+" of "+questions.length;
+ document.getElementById("questionText").textContent=q.q;
+ document.getElementById("quizError").textContent="";
+ selectedAnswer=null;
+ const area=document.getElementById("answerOptions");
+ area.innerHTML="";
+ q.o.forEach((option,index)=>{
+   const label=document.createElement("label");
+   label.className="option";
+   const radio=document.createElement("input");
+   radio.type="radio";
+   radio.name="answer";
+   radio.value=index;
+   radio.onchange=()=>selectedAnswer=index;
+   label.append(radio,document.createTextNode(" "+option));
+   area.appendChild(label);
+ });
+}
+
+function nextQuestion(){
+ if(selectedAnswer===null){
+   document.getElementById("quizError").textContent="Please choose an answer first.";
+   return;
+ }
+ currentQuestion++;
+ if(currentQuestion>=questions.length){
+   go("final");
+ }else{
+   renderQuestion();
+ }
+}
+
+function loadAdmin(){
+ document.getElementById("editInviteTitle").value=document.getElementById("inviteTitle").textContent;
+ document.getElementById("editInviteText").value=document.getElementById("inviteText").textContent;
+ document.getElementById("editLetter").value=document.getElementById("letterText").textContent;
+ renderQuestionEditor();
+}
+
+function renderQuestionEditor(){
+ const editor=document.getElementById("questionEditor");
+ editor.innerHTML="";
+ questions.forEach((q,i)=>{
+   const box=document.createElement("div");
+   box.className="card";
+   const title=document.createElement("h3");
+   title.textContent="Question "+(i+1);
+   box.appendChild(title);
+
+   const questionInput=document.createElement("input");
+   questionInput.value=q.q;
+   questionInput.placeholder="Question";
+   questionInput.oninput=()=>q.q=questionInput.value;
+   box.appendChild(questionInput);
+
+   q.o.forEach((option,j)=>{
+     const input=document.createElement("input");
+     input.value=option;
+     input.placeholder="Option "+(j+1);
+     input.oninput=()=>q.o[j]=input.value;
+     box.appendChild(input);
+   });
+
+   const answerLabel=document.createElement("p");
+   answerLabel.textContent="Correct answer:";
+   box.appendChild(answerLabel);
+
+   const select=document.createElement("select");
+   q.o.forEach((option,j)=>{
+     const opt=document.createElement("option");
+     opt.value=j;
+     opt.textContent="Option "+String.fromCharCode(65+j);
+     select.appendChild(opt);
+   });
+   select.value=q.a;
+   select.onchange=()=>q.a=Number(select.value);
+   box.appendChild(select);
+
+   const remove=document.createElement("button");
+   remove.textContent="Delete question";
+   remove.onclick=()=>{
+     questions.splice(i,1);
+     renderQuestionEditor();
+   };
+   box.appendChild(remove);
+   editor.appendChild(box);
+ });
+}
+
+function addQuestion(){
+ questions.push({q:"New question?",o:["Option A","Option B","Option C","Option D"],a:0});
+ renderQuestionEditor();
+}
+
+function saveAll(){
+ document.getElementById("inviteTitle").textContent=document.getElementById("editInviteTitle").value;
+ document.getElementById("inviteText").textContent=document.getElementById("editInviteText").value;
+ document.getElementById("letterText").textContent=document.getElementById("editLetter").value;
+ localStorage.setItem("myQuestions",JSON.stringify(questions));
+ localStorage.setItem("inviteTitle",document.getElementById("inviteTitle").textContent);
+ localStorage.setItem("inviteText",document.getElementById("inviteText").textContent);
+ localStorage.setItem("letterText",document.getElementById("letterText").textContent);
+ alert("Your changes have been saved on this browser! ❤️");
+}
+
+function uploadOne(event,id){
+ const file=event.target.files[0];
+ if(!file)return;
+ const url=URL.createObjectURL(file);
+ mediaUrls.push(url);
+ const element=document.getElementById(id);
+ element.src=url;
+ element.hidden=false;
+}
+
+function uploadMemories(event){
+ const files=Array.from(event.target.files||[]);
+ files.forEach(file=>{
+   const url=URL.createObjectURL(file);
+   mediaUrls.push(url);
+   memoryItems.push({url:url,type:file.type});
+ });
+ renderMemories();
+}
+
+function renderMemories(){
+ const gallery=document.getElementById("memoryGallery");
+ gallery.innerHTML="";
+ memoryItems.forEach(item=>{
+   let media;
+   if(item.type.startsWith("video/")){
+     media=document.createElement("video");
+     media.controls=true;
+   }else{
+     media=document.createElement("img");
+     media.alt="Memory";
+   }
+   media.src=item.url;
+   gallery.appendChild(media);
+ });
+}
+
+function sharePage(){
+ if(navigator.share){
+   navigator.share({title:"A Special Surprise ❤️",text:"I made something special for you!",url:location.href});
+ }else if(navigator.clipboard){
+   navigator.clipboard.writeText(location.href).then(()=>alert("Page link copied!"));
+ }else{
+   alert("Copy the page address from your browser to share it.");
+ }
+}
+
+// Restore editable text settings
+document.getElementById("inviteTitle").textContent=localStorage.getItem("inviteTitle")||"A Little Invitation 💌";
+document.getElementById("inviteText").textContent=localStorage.getItem("inviteText")||"I have a special surprise for you. Are you ready?";
+document.getElementById("letterText").textContent=localStorage.getItem("letterText")||"Some people make ordinary moments special. Thank you for being one of those people. You have a special place in my memories.";
+</script>
+</body>
+  </html>
+  
