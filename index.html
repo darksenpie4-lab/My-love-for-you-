@@ -2,279 +2,259 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Special Surprise ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#180711">
+<title>A Little Surprise ❤️</title>
 <style>
-:root{--pink:#ffeaf0;--deep:#761633;--hot:#c5164b;--line:#e7aabd}
+:root{--bg:#180711;--pink:#ff6f9f;--rose:#d92f63;--cream:#fff2f5;--muted:#e9bdca}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(140deg,#fff2f5,#f8dce5);font-family:Arial,sans-serif;color:var(--deep);text-align:center}
-.page{display:none;min-height:100vh;padding:28px 15px 75px;align-items:center;justify-content:center;flex-direction:column}
-.page.active{display:flex}
-h1{color:var(--hot);font-size:clamp(25px,6vw,36px)}
-h2{font-size:23px}
-p{line-height:1.55}
-.card{width:min(94%,560px);background:#fff9fb;border:1px solid #f5d2dc;border-radius:25px;padding:22px;margin:12px auto;box-shadow:0 9px 28px #8d29401c}
-input,textarea,select{font:inherit;color:#30252a;background:white;border:1px solid var(--line);border-radius:14px;padding:13px;width:100%;margin:7px 0}
-textarea{min-height:100px;resize:vertical}
-button{border:0;border-radius:28px;background:var(--hot);color:white;padding:13px 22px;font-size:16px;margin:8px;cursor:pointer}
-button.secondary{background:#8e5264}
-button.danger{background:#8c183b}
-.heart{font-size:min(62vw,270px);line-height:1.1;cursor:pointer;filter:drop-shadow(0 8px 12px #e9a4b6)}
-.media{width:min(88vw,380px);max-height:440px;object-fit:cover;border-radius:20px;margin:12px auto;box-shadow:0 7px 24px #67243a24}
-.gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%}
-.gallery img,.gallery video{width:min(42vw,230px);max-height:300px;object-fit:cover;border-radius:16px}
-.option{display:block;text-align:left;background:#fff0f4;border:1px solid #f1c5d1;padding:15px;border-radius:14px;margin:10px 0;cursor:pointer}
-.option input{width:auto;margin-right:10px}
-.question-editor{padding:20px;margin:16px auto;background:#fff0f4;border-radius:22px;border:1px solid #f1c5d1}
-.question-editor h3{margin-top:0}
-.upload-block{padding:16px 0;border-bottom:1px solid #edc5d0}
-.upload-block:last-child{border:0}
-.preview{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.preview img,.preview video{width:min(38vw,170px);max-height:180px;object-fit:cover;border-radius:12px}
-.hint{font-size:13px;color:#8c6270}
-#adminOpen{position:fixed;right:12px;bottom:14px;z-index:10;background:#4d162b;border:2px solid #160a0e}
-.floating{font-size:20px;line-height:2;overflow:hidden}
+body{margin:0;background:radial-gradient(circle at top,#42152c 0,#180711 55%,#0d0509 100%);color:var(--cream);font-family:Georgia,serif;min-height:100vh;overflow-x:hidden}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.screen{display:none;min-height:100vh;padding:28px 16px;align-items:center;justify-content:center;text-align:center}
+.screen.active{display:flex}
+.panel{width:min(680px,100%);padding:28px 22px;border:1px solid #ffffff24;border-radius:26px;background:#ffffff0c;box-shadow:0 20px 70px #0008;backdrop-filter:blur(8px)}
+h1{font-size:clamp(2rem,7vw,3.5rem);margin:8px 0 14px;color:#ffdce7}
+p{line-height:1.6;color:var(--muted)}
+.small{font-size:.9rem;color:#dba9bb}
+.btn{border:0;border-radius:999px;padding:12px 23px;margin:7px;background:linear-gradient(135deg,#ff8fb3,#d92f63);color:white;font-weight:bold;box-shadow:0 8px 25px #d92f6344}
+.btn.secondary{background:#ffffff18;border:1px solid #ffffff40}
+input,textarea{width:100%;padding:12px 14px;margin:8px 0;border-radius:12px;border:1px solid #ffffff40;background:#160a11;color:white}
+textarea{min-height:90px;resize:vertical}
+#giftScreen{flex-direction:column;gap:18px}
+.gift-stage{width:min(340px,82vw);height:300px;position:relative;display:grid;place-items:center;perspective:900px}
+.gift-base{position:absolute;width:210px;height:145px;bottom:35px;background:linear-gradient(135deg,#ed4778,#9e1644);border-radius:8px 8px 18px 18px;box-shadow:0 25px 40px #0008}
+.gift-base:before{content:"";position:absolute;left:88px;width:34px;height:100%;background:#ffd3df}
+.gift-lid{position:absolute;z-index:3;bottom:169px;width:232px;height:44px;border-radius:9px;background:linear-gradient(135deg,#ff83a8,#c51e55);box-shadow:0 10px 20px #0006;transition:transform 1.15s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.gift-lid:before{content:"";position:absolute;left:98px;width:36px;height:100%;background:#ffe1e9}
+.gift-bow{position:absolute;z-index:4;bottom:206px;width:68px;height:35px}
+.gift-bow:before,.gift-bow:after{content:"";position:absolute;width:34px;height:26px;border:8px solid #ffd8e2;border-radius:50% 50% 5px 50%;top:0}
+.gift-bow:before{left:0;transform:rotate(25deg)}.gift-bow:after{right:0;transform:scaleX(-1) rotate(25deg)}
+.gift-door{position:absolute;z-index:5;bottom:36px;width:105px;height:145px;background:linear-gradient(135deg,#ff729b,#b8174d);border:2px solid #ffb3c9;transition:transform 1.25s cubic-bezier(.2,.8,.2,1);box-shadow:0 12px 20px #0006}
+.gift-door.left{left:calc(50% - 105px);transform-origin:left center;border-radius:8px 0 0 15px}
+.gift-door.right{right:calc(50% - 105px);transform-origin:right center;border-radius:0 8px 15px 0}
+.gift-door:after{content:"";position:absolute;top:0;bottom:0;width:16px;background:#ffd3df;left:calc(50% - 8px)}
+.gift-stage.open .gift-door.left{transform:rotateY(-125deg) translateX(-12px)}
+.gift-stage.open .gift-door.right{transform:rotateY(125deg) translateX(12px)}
+.gift-stage.open .gift-lid{transform:translateY(-125px) rotate(-12deg);opacity:0}
+.gift-stage.open .gift-bow{transform:translateY(-130px);opacity:0;transition:all .8s}
+.gift-stage.open .gift-base{opacity:.25;transition:opacity 1s}
+.gift-heart{position:absolute;z-index:2;font-size:45px;opacity:0;transition:all 1s}
+.gift-stage.open .gift-heart{opacity:1;transform:translateY(-80px) scale(1.5)}
+.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.floaty{position:absolute;bottom:-35px;animation:rise linear forwards;opacity:.75}
+@keyframes rise{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+.content{position:relative;z-index:1;width:min(760px,100%)}
+.choices{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.question-card{background:#ffffff10;border:1px solid #ffffff20;border-radius:18px;padding:18px;margin:12px 0;text-align:left}
+.question-card label{display:block;margin:9px 0;color:#ffe4ec}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:18px}
+.gallery img,.gallery video{width:100%;height:170px;object-fit:cover;border-radius:14px;border:1px solid #ffffff33}
+.letter{white-space:pre-wrap;text-align:left;line-height:1.9;background:#fff5f7;color:#713047;padding:24px;border-radius:16px;font-size:1.05rem}
+.slideshow{display:grid;place-items:center;min-height:250px}
+.slideshow img,.slideshow video{max-width:min(90%,460px);max-height:55vh;border-radius:18px;box-shadow:0 15px 50px #0008}
+.admin{position:fixed;right:12px;bottom:12px;z-index:20;opacity:.65}
+.admin-panel{position:fixed;z-index:30;inset:0;background:#080308ed;display:none;overflow:auto;padding:20px}
+.admin-panel.show{display:block}
+.admin-inner{max-width:720px;margin:20px auto;padding:22px;background:#29101d;border:1px solid #ffffff30;border-radius:20px}
+.admin-inner h2{color:#ffdce7}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.admin-grid{grid-template-columns:1fr}.panel{padding:24px 16px}.screen{padding:18px 12px}}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
-<button id="adminOpen" onclick="adminLogin()">Admin</button>
+<div class="floaties" id="floaties"></div>
 
-<section id="lock" class="page active">
- <div class="card"><h1>A Surprise For You ❤️</h1><p>Enter the secret password to begin.</p>
- <input id="visitorPass" type="password" placeholder="Password" autocomplete="off">
- <button onclick="unlock()">Unlock ❤️</button><p id="lockError" role="status"></p></div>
-</section>
-
-<section id="heart" class="page">
- <h1>Tap the big heart 3 times</h1><div class="heart" onclick="tapHeart()">❤️</div>
- <img id="heartPhoto" class="media" hidden alt="Heart photo"><p id="heartCount">0 / 3</p>
-</section>
-<section id="love" class="page">
- <h1>100 little reminders 💗</h1><div class="card floating" id="loveMessages"></div><p>🌸 💗 🌷 💞 🌸</p>
- <button onclick="go('invite')">Continue</button>
-</section>
-<section id="invite" class="page">
- <div class="card"><h1 id="inviteTitle">A Little Invitation 💌</h1><p id="inviteText">I have a special surprise for you. Are you ready?</p>
- <button onclick="go('flowers')">Yes, show me! 🌷</button></div>
-</section>
-<section id="flowers" class="page">
- <div class="card"><h1>A Bouquet For You 🌸</h1><img id="flowerPhoto" class="media" hidden alt="Flower surprise"><div style="font-size:65px">💐🌷🌹</div>
- <p>A little flower surprise, just for you.</p><button onclick="go('memories')">Next ❤️</button></div>
-</section>
-<section id="memories" class="page">
- <div class="card"><h1>Our Memories 📸</h1><div id="memoryGallery" class="gallery"></div>
- <p id="noMemories" class="hint">Your memories will appear here.</p><button onclick="go('letter')">Read my letter 💌</button></div>
-</section>
-<section id="letter" class="page">
- <div class="card"><h1>A Letter For You 💗</h1><p id="letterText">Some people make ordinary moments special. Thank you for being one of those people. You have a special place in my memories.</p>
- <button onclick="startQuiz()">Let's play! 🎀</button></div>
-</section>
-<section id="quiz" class="page">
- <div class="card"><p id="questionNumber"></p><h2 id="questionText"></h2><div id="answerOptions"></div>
- <button onclick="nextQuestion()">Next question ➜</button><p id="quizError" role="status"></p></div>
-</section>
-<section id="final" class="page">
- <div class="card"><h1>One Last Surprise ❤️</h1><img id="finalPhoto" class="media" hidden alt="Final photo">
- <video id="finalVideo" class="media" controls playsinline hidden></video>
- <p>A memory worth keeping.</p><button onclick="go('end')">Finish ❤️</button></div>
-</section>
-<section id="end" class="page">
- <div class="card"><h1>Thank You ❤️</h1><p>Created with love by <b>SANJAN</b></p>
- <button onclick="sharePage()">Share this surprise</button></div>
+<section class="screen active" id="giftScreen">
+  <div class="content">
+    <p class="small">A little surprise is waiting for you…</p>
+    <h1>Open your gift ❤️</h1>
+    <div class="gift-stage" id="giftStage" aria-label="Gift box">
+      <div class="gift-heart">💖</div>
+      <div class="gift-base"></div>
+      <div class="gift-door left"></div><div class="gift-door right"></div>
+      <div class="gift-lid"></div><div class="gift-bow"></div>
+    </div>
+    <button class="btn" id="openGift">Tap to open the gift</button>
+    <p class="small">The two sides will open away from each other.</p>
+  </div>
 </section>
 
-<section id="admin" class="page">
- <div class="card"><h1>Admin Panel ⚙️</h1><p>Customise the surprise, questions, photos and videos.</p>
- <button onclick="saveAll()">Save text & questions</button><button class="secondary" onclick="go('lock')">Close Admin</button></div>
- <div class="card"><h2>Invitation and letter</h2>
- <label>Invitation title</label><input id="editInviteTitle">
- <label>Invitation message</label><textarea id="editInviteText"></textarea>
- <label>Love letter</label><textarea id="editLetter"></textarea></div>
- <div class="card"><h2>Customise MCQ questions</h2><p class="hint">Edit the question and all four choices. Select the correct answer. Add or delete questions whenever you want.</p>
- <div id="questionEditor"></div><button onclick="addQuestion()">+ Add question</button></div>
- <div class="card"><h2>Upload photos and videos</h2><p>Choose the exact section where each file should appear.</p>
-  <div class="upload-block"><b>Heart photo</b><input type="file" accept="image/*" onchange="uploadSingle(event,'heartPhoto')"><div id="preview-heartPhoto" class="preview"></div><button class="secondary" onclick="removeMedia('heartPhoto')">Remove heart photo</button></div>
-  <div class="upload-block"><b>Flower surprise photo</b><input type="file" accept="image/*" onchange="uploadSingle(event,'flowerPhoto')"><div id="preview-flowerPhoto" class="preview"></div><button class="secondary" onclick="removeMedia('flowerPhoto')">Remove flower photo</button></div>
-  <div class="upload-block"><b>Memories gallery — multiple photos and videos</b><input type="file" accept="image/*,video/*" multiple onchange="uploadGallery(event)"><div id="preview-memoryGallery" class="preview"></div><button class="secondary" onclick="removeMedia('memoryGallery')">Clear memories gallery</button></div>
-  <div class="upload-block"><b>Final photo</b><input type="file" accept="image/*" onchange="uploadSingle(event,'finalPhoto')"><div id="preview-finalPhoto" class="preview"></div><button class="secondary" onclick="removeMedia('finalPhoto')">Remove final photo</button></div>
-  <div class="upload-block"><b>Final video</b><input type="file" accept="video/*" onchange="uploadSingle(event,'finalVideo')"><div id="preview-finalVideo" class="preview"></div><button class="secondary" onclick="removeMedia('finalVideo')">Remove final video</button></div>
-  <p class="hint">Files are stored in this browser on this device using local storage database. Keep a backup of your original photos and videos. Very large files may exceed browser storage limits.</p>
+<section class="screen" id="lockScreen">
+  <div class="panel content">
+    <div style="font-size:3rem">🔐</div><h1>A tiny secret</h1>
+    <p id="hintText">Hint: A special number.</p>
+    <input id="passwordInput" type="password" placeholder="Enter the password" autocomplete="off">
+    <button class="btn" id="unlockBtn">Unlock ❤️</button>
+    <p id="lockMessage" class="small" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="screen" id="loveScreen">
+  <div class="panel content">
+    <div style="font-size:2.5rem">🌷💗🌷</div>
+    <h1 id="loveTitle">Do you love me?</h1>
+    <p>Choose the answer that feels right.</p>
+    <div class="choices">
+      <button class="btn" id="yesBtn">Yes ❤️</button>
+      <button class="btn secondary" id="noBtn">No</button>
+    </div>
+    <div id="yesChoices" class="hidden">
+      <p>Are you sure? 😊</p>
+      <button class="btn" id="sureBtn">Yes</button>
+      <button class="btn" id="ofCourseBtn">Of course YES! 💞</button>
+    </div>
+    <p id="loveMessage" class="small"></p>
+  </div>
+</section>
+
+<section class="screen" id="quizScreen">
+ <div class="panel content">
+  <h1>A few little questions ✨</h1><p>Let's see how well you know these memories.</p>
+  <div id="quizQuestions"></div>
+  <button class="btn" id="finishQuiz">Finish questions</button>
+  <p id="quizResult" class="small"></p>
  </div>
- <div class="card"><h2>Preview pages</h2><button onclick="go('heart')">Heart</button><button onclick="go('flowers')">Flowers</button><button onclick="go('memories')">Memories</button><button onclick="go('quiz')">Quiz</button><button onclick="go('final')">Final page</button></div>
 </section>
+
+<section class="screen" id="memoryScreen">
+ <div class="panel content">
+  <h1>Our little memories 📸</h1><p>Every picture holds a story.</p>
+  <div class="gallery" id="memoryGallery"><p class="small">Your photos and videos will appear here.</p></div>
+  <button class="btn" id="toLetter">Continue 💌</button>
+ </div>
+</section>
+
+<section class="screen" id="letterScreen">
+ <div class="panel content">
+  <div style="font-size:2.5rem">💌</div><h1>A letter for you</h1>
+  <div class="letter" id="letterText">You make ordinary moments feel special.
+Thank you for the smiles, the memories, and the little things that mean so much.
+No matter where life takes us, I will always be grateful for the happiness we have shared.
+You deserve kindness, joy, and all the beautiful things life can bring. ❤️</div>
+  <button class="btn" id="toFinal">One last surprise ✨</button>
+ </div>
+</section>
+
+<section class="screen" id="finalScreen">
+ <div class="panel content">
+  <h1>One moment, forever ❤️</h1><p>Our pictures, with a little music.</p>
+  <div class="slideshow" id="slideArea"><p class="small">Add photos or videos in Admin to show them here.</p></div>
+  <p id="slideCaption" class="small"></p>
+  <audio id="musicPlayer" controls class="hidden"></audio>
+  <button class="btn secondary" id="replay">Start again ↻</button>
+ </div>
+</section>
+
+<button class="btn admin" id="adminOpen">Admin ⚙️</button>
+<div class="admin-panel" id="adminPanel">
+ <div class="admin-inner">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>Admin settings ⚙️</h2><button class="btn secondary" id="adminClose">Close</button></div>
+  <div id="adminLogin">
+   <p>Enter the admin PIN to customise your website.</p>
+   <input id="adminPin" type="password" placeholder="Admin PIN">
+   <button class="btn" id="adminLoginBtn">Open admin</button><p id="adminError" class="small"></p>
+  </div>
+  <div id="adminControls" class="hidden">
+   <h3>Lock screen</h3>
+   <div class="admin-grid">
+    <label>Password<input id="editPassword" type="text"></label>
+    <label>Password hint<input id="editHint" type="text"></label>
+   </div>
+   <h3>Love screen</h3>
+   <label>Question<input id="editLoveTitle" type="text"></label>
+   <h3>Quiz questions</h3>
+   <p class="small">One question per line. Separate answers with | (example: Favourite colour?|Pink|Blue|Black)</p>
+   <textarea id="editQuestions"></textarea>
+   <h3>Love letter</h3><textarea id="editLetter"></textarea>
+   <h3>Photos and videos</h3>
+   <input id="mediaUpload" type="file" accept="image/*,video/*" multiple>
+   <p class="small">Selected media is shown in the memories gallery and final slideshow while this page stays open.</p>
+   <h3>Background music</h3><input id="musicUpload" type="file" accept="audio/*">
+   <div class="choices"><button class="btn" id="saveAdmin">Save settings</button><button class="btn secondary" id="adminLogout">Log out</button></div>
+   <p id="saveMessage" class="small"></p>
+  </div>
+ </div>
+</div>
 
 <script>
-const VISITOR_PASSWORD="i love you";
-const ADMIN_PASSWORD="2008";
-const DB_NAME="SanjanSurpriseMedia";
-const STORE="media";
+const $=id=>document.getElementById(id);
 const defaultQuestions=[
- {q:"Mero birth date",o:["2065-09-16","2066-06-15","2065-06-15","Non of this"],a:2},
- {q:"Which colour is my favourite?",o:["Red","Pink","Black","Blue"],a:2},
- {q:"What do you want from me?",o:["Flowers","Chocolates","All of them","A surprise"],a:2},
- {q:"What is my favourite food?",o:["Momo 🥟","Pani Puri","Chatpata 🥗","All of them"],a:3},
- {q:"Do you really love me ??",o:["Yess 😛","Of course yess 😁","100%","All of them"],a:3},
- {q:"How much do you love me",o:["Infinity ♾️","100000000000000%","Aali aali 🤏","Pagal jasto"],a:3}
+ "What is your favourite colour?|Pink|Blue|Black",
+ "What makes a memory special?|The little moments|Expensive gifts|Nothing",
+ "Which would you choose for a perfect day?|A peaceful day together|A busy day|A day alone"
 ];
-let questions=JSON.parse(localStorage.getItem("myQuestions")||"null")||defaultQuestions;
-let currentQuestion=0,selectedAnswer=null,heartTaps=0;
-let dbPromise=openDB();
-let objectUrls=[];
-
-function openDB(){return new Promise((resolve,reject)=>{
- const req=indexedDB.open(DB_NAME,1);
- req.onupgradeneeded=()=>req.result.createObjectStore(STORE);
- req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
-});}
-async function putMedia(key,blob){const db=await dbPromise;return new Promise((resolve,reject)=>{
- const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(blob,key);
- tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
-});}
-async function getMedia(key){const db=await dbPromise;return new Promise((resolve,reject)=>{
- const req=db.transaction(STORE).objectStore(STORE).get(key);
- req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
-});}
-async function deleteMedia(key){const db=await dbPromise;return new Promise((resolve,reject)=>{
- const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(key);
- tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
-});}
-async function clearMedia(){const db=await dbPromise;return new Promise((resolve,reject)=>{
- const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).clear();
- tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
-});}
-function go(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- window.scrollTo(0,0);
- if(id==="memories")renderMemories();
+let settings={password:"love",hint:"A little word that means a lot.",loveTitle:"Do you love me?",questions:defaultQuestions,letter:$("letterText").textContent};
+let media=[],musicUrl="";
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");}
+function sprinkle(){
+ const symbols=["💗","🌸","💕","🌷","✨","❤️"];
+ const el=document.createElement("span");el.className="floaty";el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ el.style.left=Math.random()*100+"%";el.style.fontSize=(14+Math.random()*22)+"px";el.style.animationDuration=(5+Math.random()*5)+"s";
+ $("floaties").appendChild(el);setTimeout(()=>el.remove(),10500);
 }
-function unlock(){
- if(document.getElementById("visitorPass").value.trim().toLowerCase()===VISITOR_PASSWORD){go("heart");}
- else document.getElementById("lockError").textContent="Wrong password. Try again.";
-}
-function adminLogin(){
- const pin=prompt("Enter Admin PIN");
- if(pin===ADMIN_PASSWORD){loadAdmin();go("admin");}
- else if(pin!==null)alert("Incorrect PIN");
-}
-function tapHeart(){heartTaps++;document.getElementById("heartCount").textContent=heartTaps+" / 3";if(heartTaps>=3)go("love");}
-function showLoveMessages(){
- const area=document.getElementById("loveMessages");
- for(let i=0;i<100;i++){const span=document.createElement("span");span.textContent=(i%3===0?"🌸 ":"❤️ ")+"I LOVE YOU "+(i%3===0?"🌷":"💗");span.style.display="inline-block";span.style.margin="3px 7px";area.appendChild(span);}
-}
-showLoveMessages();
-
-function startQuiz(){currentQuestion=0;renderQuestion();go("quiz");}
-function renderQuestion(){
- if(!questions.length){go("final");return;}
- const q=questions[currentQuestion];selectedAnswer=null;
- document.getElementById("questionNumber").textContent=`Question ${currentQuestion+1} of ${questions.length}`;
- document.getElementById("questionText").textContent=q.q;
- document.getElementById("quizError").textContent="";
- const area=document.getElementById("answerOptions");area.innerHTML="";
- q.o.forEach((option,index)=>{
-  const label=document.createElement("label");label.className="option";
-  const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.value=index;
-  radio.onchange=()=>selectedAnswer=index;
-  label.append(radio,document.createTextNode(option));area.appendChild(label);
+setInterval(sprinkle,650);
+$("openGift").onclick=()=>{$("giftStage").classList.add("open");$("openGift").disabled=true;$("openGift").textContent="A surprise is opening…";setTimeout(()=>showScreen("lockScreen"),1450);};
+function unlock(){if($("passwordInput").value===settings.password){$("lockMessage").textContent="Unlocked! 💗";showScreen("loveScreen");}else{$("lockMessage").textContent="Not quite. Try the hint again.";}}
+$("unlockBtn").onclick=unlock;$("passwordInput").addEventListener("keydown",e=>{if(e.key==="Enter")unlock();});
+function showQuiz(){renderQuiz();showScreen("quizScreen");}
+$("yesBtn").onclick=()=>{$("yesChoices").classList.remove("hidden");$("loveMessage").textContent="That made this little page brighter. 💖";};
+$("noBtn").onclick=()=>{$("loveMessage").textContent="That's okay. Thanks for being honest. 🌷";};
+function acceptLove(){showQuiz();}
+$("sureBtn").onclick=acceptLove;$("ofCourseBtn").onclick=acceptLove;
+function renderQuiz(){
+ $("quizQuestions").innerHTML="";
+ settings.questions.forEach((line,i)=>{
+  const parts=line.split("|").map(s=>s.trim()).filter(Boolean);if(!parts.length)return;
+  const box=document.createElement("div");box.className="question-card";
+  const title=document.createElement("strong");title.textContent=(i+1)+". "+parts[0];box.appendChild(title);
+  parts.slice(1).forEach((answer,j)=>{const lab=document.createElement("label"),radio=document.createElement("input");radio.type="radio";radio.name="q"+i;radio.value=answer;radio.style.width="auto";radio.style.marginRight="9px";lab.append(radio,document.createTextNode(answer));box.appendChild(lab);});
+  $("quizQuestions").appendChild(box);
  });
 }
-function nextQuestion(){
- if(selectedAnswer===null){document.getElementById("quizError").textContent="Please choose an answer first.";return;}
- currentQuestion++;if(currentQuestion>=questions.length)go("final");else renderQuestion();
+$("finishQuiz").onclick=()=>{$("quizResult").textContent="Thank you for answering! Every answer makes this page a little more special. 💕";showScreen("memoryScreen");};
+$("toLetter").onclick=()=>showScreen("letterScreen");$("toFinal").onclick=()=>{renderSlides();showScreen("finalScreen");};
+function renderGallery(){
+ const g=$("memoryGallery");g.innerHTML="";
+ if(!media.length){g.innerHTML='<p class="small">Add your favourite photos and videos using Admin.</p>';return;}
+ media.forEach(item=>{let el=document.createElement(item.type==="video"?"video":"img");el.src=item.url;if(item.type==="video")el.controls=true;g.appendChild(el);});
 }
-function loadAdmin(){
- document.getElementById("editInviteTitle").value=localStorage.getItem("inviteTitle")||"A Little Invitation 💌";
- document.getElementById("editInviteText").value=localStorage.getItem("inviteText")||"I have a special surprise for you. Are you ready?";
- document.getElementById("editLetter").value=localStorage.getItem("letterText")||"Some people make ordinary moments special. Thank you for being one of those people. You have a special place in my memories.";
- renderQuestionEditor();renderAllPreviews();
+function renderSlides(){
+ const area=$("slideArea");area.innerHTML="";
+ if(!media.length){area.innerHTML='<p class="small">Add photos or videos in Admin to show them here.</p>';return;}
+ let index=0;
+ function next(){
+  area.innerHTML="";const item=media[index%media.length];let el=document.createElement(item.type==="video"?"video":"img");el.src=item.url;
+  if(item.type==="video"){el.controls=true;el.autoplay=true;el.muted=true;}area.appendChild(el);index++;
+ }
+ next();if(window.slideTimer)clearInterval(window.slideTimer);window.slideTimer=setInterval(next,3500);
+ if(musicUrl){$("musicPlayer").src=musicUrl;$("musicPlayer").classList.remove("hidden");$("musicPlayer").play().catch(()=>{});}
 }
-function renderQuestionEditor(){
- const editor=document.getElementById("questionEditor");editor.innerHTML="";
- questions.forEach((q,i)=>{
-  const box=document.createElement("div");box.className="question-editor";
-  const heading=document.createElement("h3");heading.textContent="Question "+(i+1);box.appendChild(heading);
-  const questionInput=document.createElement("input");questionInput.value=q.q;questionInput.placeholder="Type your question";
-  questionInput.oninput=()=>q.q=questionInput.value;box.appendChild(questionInput);
-  q.o.forEach((option,j)=>{
-   const input=document.createElement("input");input.value=option;input.placeholder="Option "+String.fromCharCode(65+j);
-   input.oninput=()=>q.o[j]=input.value;box.appendChild(input);
-  });
-  const label=document.createElement("label");label.textContent="Correct answer:";box.appendChild(label);
-  const select=document.createElement("select");
-  q.o.forEach((_,j)=>{const opt=document.createElement("option");opt.value=j;opt.textContent="Option "+String.fromCharCode(65+j);select.appendChild(opt);});
-  select.value=q.a;select.onchange=()=>q.a=Number(select.value);box.appendChild(select);
-  const remove=document.createElement("button");remove.className="danger";remove.textContent="Delete question";
-  remove.onclick=()=>{questions.splice(i,1);renderQuestionEditor();};box.appendChild(remove);editor.appendChild(box);
- });
-}
-function addQuestion(){questions.push({q:"New question?",o:["Option A","Option B","Option C","Option D"],a:0});renderQuestionEditor();}
-function saveAll(){
- localStorage.setItem("myQuestions",JSON.stringify(questions));
- localStorage.setItem("inviteTitle",document.getElementById("editInviteTitle").value);
- localStorage.setItem("inviteText",document.getElementById("editInviteText").value);
- localStorage.setItem("letterText",document.getElementById("editLetter").value);
- document.getElementById("inviteTitle").textContent=document.getElementById("editInviteTitle").value;
- document.getElementById("inviteText").textContent=document.getElementById("editInviteText").value;
- document.getElementById("letterText").textContent=document.getElementById("editLetter").value;
- alert("Text and questions saved on this device ❤️");
-}
-function makeUrl(blob){const url=URL.createObjectURL(blob);objectUrls.push(url);return url;}
-async function uploadSingle(event,id){
- const file=event.target.files[0];if(!file)return;
- try{await putMedia(id,file);await renderSingle(id);alert("Uploaded to "+id+" ❤️");}
- catch(e){alert("This file could not be saved. Try a smaller file.");}
- event.target.value="";
-}
-async function renderSingle(id){
- const blob=await getMedia(id);const target=document.getElementById(id);
- if(!blob){target.hidden=true;target.removeAttribute("src");return;}
- target.src=makeUrl(blob);target.hidden=false;
- const preview=document.getElementById("preview-"+id);
- if(preview){preview.innerHTML="";const media=blob.type.startsWith("video/")?document.createElement("video"):document.createElement("img");
- media.src=makeUrl(blob);if(media.tagName==="VIDEO")media.controls=true;preview.appendChild(media);}
-}
-async function uploadGallery(event){
- const files=Array.from(event.target.files||[]);
- try{
-  const existing=await getMedia("memoryGallery")||[];
-  const updated=existing.concat(files);
-  await putMedia("memoryGallery",updated);await renderGalleryPreview();
-  alert(files.length+" file(s) added to memories ❤️");
- }catch(e){alert("Could not save these files. Try fewer or smaller files.");}
- event.target.value="";
-}
-async function renderGalleryPreview(){
- const files=await getMedia("memoryGallery")||[];const preview=document.getElementById("preview-memoryGallery");
- preview.innerHTML="";
- files.forEach(blob=>{const el=blob.type.startsWith("video/")?document.createElement("video"):document.createElement("img");el.src=makeUrl(blob);if(el.tagName==="VIDEO")el.controls=true;preview.appendChild(el);});
-}
-async function renderMemories(){
- const files=await getMedia("memoryGallery")||[];const gallery=document.getElementById("memoryGallery");
- gallery.innerHTML="";document.getElementById("noMemories").hidden=files.length>0;
- files.forEach(blob=>{const el=blob.type.startsWith("video/")?document.createElement("video"):document.createElement("img");el.src=makeUrl(blob);if(el.tagName==="VIDEO"){el.controls=true;el.playsInline=true;}else el.alt="Memory";gallery.appendChild(el);});
-}
-async function renderAllPreviews(){
- for(const id of ["heartPhoto","flowerPhoto","finalPhoto","finalVideo"])await renderSingle(id);
- await renderGalleryPreview();
-}
-async function removeMedia(id){
- if(id==="memoryGallery")await deleteMedia(id);else await deleteMedia(id);
- if(id==="memoryGallery"){document.getElementById("preview-memoryGallery").innerHTML="";renderMemories();}
- else{const el=document.getElementById(id);el.hidden=true;el.removeAttribute("src");document.getElementById("preview-"+id).innerHTML="";}
-}
-async function restoreText(){
- document.getElementById("inviteTitle").textContent=localStorage.getItem("inviteTitle")||"A Little Invitation 💌";
- document.getElementById("inviteText").textContent=localStorage.getItem("inviteText")||"I have a special surprise for you. Are you ready?";
- document.getElementById("letterText").textContent=localStorage.getItem("letterText")||"Some people make ordinary moments special. Thank you for being one of those people. You have a special place in my memories.";
- await renderAllPreviews();
-}
-async function sharePage(){
- if(navigator.share){try{await navigator.share({title:"A Special Surprise ❤️",text:"I made something special for you!",url:location.href});}catch(e){}}
- else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>alert("Page link copied!"));}
- else alert("Copy the page address from your browser to share it.");
-}
-restoreText();
+$("replay").onclick=()=>{if(window.slideTimer)clearInterval(window.slideTimer);$("giftStage").classList.remove("open");$("openGift").disabled=false;$("openGift").textContent="Tap to open the gift";$("passwordInput").value="";$("lockMessage").textContent="";showScreen("giftScreen");};
+$("adminOpen").onclick=()=>{$("adminPanel").classList.add("show");$("adminLogin").classList.remove("hidden");$("adminControls").classList.add("hidden");$("adminPin").value="";};
+$("adminClose").onclick=()=>$("adminPanel").classList.remove("show");
+$("adminLoginBtn").onclick=()=>{
+ if($("adminPin").value==="2008"){
+  $("adminLogin").classList.add("hidden");$("adminControls").classList.remove("hidden");
+  $("editPassword").value=settings.password;$("editHint").value=settings.hint;$("editLoveTitle").value=settings.loveTitle;
+  $("editQuestions").value=settings.questions.join("\n");$("editLetter").value=settings.letter;
+ }else $("adminError").textContent="Incorrect PIN.";
+};
+$("saveAdmin").onclick=()=>{
+ settings.password=$("editPassword").value||"love";settings.hint=$("editHint").value;settings.loveTitle=$("editLoveTitle").value||"Do you love me?";
+ settings.questions=$("editQuestions").value.split("\n").map(s=>s.trim()).filter(Boolean);settings.letter=$("editLetter").value;
+ $("hintText").textContent="Hint: "+settings.hint;$("loveTitle").textContent=settings.loveTitle;$("letterText").textContent=settings.letter;
+ localStorage.setItem("surpriseSiteSettings",JSON.stringify(settings));renderGallery();
+ $("saveMessage").textContent="Settings saved on this device. ❤️";
+};
+$("adminLogout").onclick=()=>{$("adminControls").classList.add("hidden");$("adminLogin").classList.remove("hidden");};
+$("mediaUpload").onchange=e=>{
+ [...e.target.files].forEach(file=>{const url=URL.createObjectURL(file);media.push({url,type:file.type.startsWith("video/")?"video":"image"});});
+ renderGallery();$("saveMessage").textContent="Media added for this browser session.";
+};
+$("musicUpload").onchange=e=>{if(e.target.files[0]){musicUrl=URL.createObjectURL(e.target.files[0]);$("saveMessage").textContent="Music selected. It will play on the final screen.";}};
+try{const saved=localStorage.getItem("surpriseSiteSettings");if(saved){const parsed=JSON.parse(saved);settings={...settings,...parsed};$("hintText").textContent="Hint: "+settings.hint;$("loveTitle").textContent=settings.loveTitle;$("letterText").textContent=settings.letter;}}catch(e){}
 </script>
 </body>
-  </html>
+</html>
